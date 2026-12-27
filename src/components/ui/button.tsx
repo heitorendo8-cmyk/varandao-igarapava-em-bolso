@@ -16,12 +16,20 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        ember:
+          "bg-ember text-primary-foreground shadow-ember font-display uppercase tracking-wider hover:brightness-110 active:translate-y-px",
+        gold: "bg-accent text-accent-foreground font-display uppercase tracking-wider shadow hover:brightness-105 active:translate-y-px",
+        whatsapp:
+          "bg-whatsapp text-whatsapp-foreground font-semibold shadow hover:brightness-105 active:translate-y-px",
+        outlineGold:
+          "border-2 border-accent text-accent font-display uppercase tracking-wider hover:bg-accent hover:text-accent-foreground",
       },
       size: {
         default: "h-9 px-4 py-2",
         xs: "h-6 gap-1 rounded-md px-2 text-xs [&_svg]:size-3",
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
+        xl: "h-13 rounded-md px-8 text-lg [&_svg]:size-5",
         icon: "h-9 w-9",
         "icon-xs": "h-6 w-6 [&_svg]:size-3",
         "icon-sm": "h-8 w-8",
