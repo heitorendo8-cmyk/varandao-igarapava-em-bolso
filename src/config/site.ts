@@ -29,7 +29,7 @@ export const site = {
 
   /** Redes sociais: preencha o endereço completo para o ícone aparecer. */
   social: {
-    instagram: "",
+    instagram: "https://www.instagram.com/gordinhovarandao/",
     facebook: "",
   },
 } as const;

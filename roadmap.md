@@ -5,5 +5,5 @@
 - [x] Mapa do Google na seção de localização (conectar o Google Maps).
 - [x] Conferir a barra de botões do celular e o site inteiro sem erros.
 - [ ] Trocar os itens demonstrativos pelo cardápio real com preços — aguardando o cardápio do restaurante.
-- [ ] Confirmar horários com o restaurante e cadastrar redes sociais (WhatsApp já confirmado).
+- [ ] Confirmar horários com o restaurante (WhatsApp confirmado, Instagram cadastrado).
 - [ ] Logo oficial — o usuário não tem o arquivo; o site usa o selo com o nome até ele aparecer.
