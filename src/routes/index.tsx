@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Clock, Flame, MapPin, Navigation, Star, Users, UtensilsCrossed } from "lucide-react";
 
 import heroImage from "@/assets/hero.jpg.asset.json";
+import heroVideo from "@/assets/hero-loop.mp4.asset.json";
 import aboutImage from "@/assets/sobre.jpg.asset.json";
 import { LocationMap } from "@/components/site/location-map";
 import { OpeningHoursList, OpenStatus } from "@/components/site/opening-hours";
@@ -109,6 +110,19 @@ function Hero() {
         width={1792}
         height={1008}
         className="absolute inset-0 -z-20 size-full object-cover object-[72%_center]"
+      />
+      {/* Vídeo em repetição sobre a foto; a foto fica como reserva enquanto ele carrega. */}
+      <video
+        src={heroVideo.url}
+        poster={heroImage.url}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        tabIndex={-1}
+        className="absolute inset-0 -z-20 size-full object-cover object-[72%_center] motion-reduce:hidden"
       />
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/85 to-background/10" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-background to-transparent" />
