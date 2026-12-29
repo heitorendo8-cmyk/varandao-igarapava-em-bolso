@@ -9,7 +9,7 @@ import { hasDemoItems, menu } from "@/config/menu";
 
 const title = "Cardápio | Varandão do Gordinho – Igarapava SP";
 const description =
-  "Cardápio do Varandão do Gordinho em Igarapava: hambúrgueres, churrascos, porções, bebidas e combos. Peça pelo WhatsApp.";
+  "Cardápio do Varandão do Gordinho em Igarapava: espetinhos, porções, batatas, lanches, cervejas e bebidas, com preços. Peça pelo WhatsApp.";
 
 export const Route = createFileRoute("/cardapio")({
   head: () => ({
@@ -78,11 +78,14 @@ function Cardapio() {
               <h2 className="text-4xl sm:text-5xl">{category.title}</h2>
               <p className="font-script text-2xl text-accent">{category.tagline}</p>
             </div>
-            <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {category.note ? (
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{category.note}</p>
+            ) : null}
+            <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {category.items.map((item, index) => (
                 <li key={item.name}>
-                  <Reveal delay={index * 80} className="h-full">
-                    <MenuItemCard item={item} category={category.title} />
+                  <Reveal delay={Math.min(index, 5) * 60} className="h-full">
+                    <MenuItemCard item={item} />
                   </Reveal>
                 </li>
               ))}
@@ -95,7 +98,7 @@ function Cardapio() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 sm:px-6">
           <div>
             <h2 className="text-4xl sm:text-5xl">Não achou o que queria?</h2>
-            <p className="mt-2 text-lg opacity-90">Chame no WhatsApp e peça o cardápio completo.</p>
+            <p className="mt-2 text-lg opacity-90">Chame no WhatsApp que a gente te ajuda.</p>
           </div>
           <WhatsAppButton size="xl" className="font-display uppercase tracking-wider">
             Falar no WhatsApp

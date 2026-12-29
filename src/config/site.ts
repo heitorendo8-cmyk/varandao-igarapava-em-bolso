@@ -42,17 +42,24 @@ export type Review = { author: string; text: string; rating: number; date?: stri
  */
 export const reviews: Review[] = [];
 
-export type DayHours = { day: string; short: string; open: string; close: string };
+export type DayHours = {
+  day: string;
+  short: string;
+  open: string;
+  close: string;
+  /** true = o restaurante não abre nesse dia. */
+  closed?: boolean;
+};
 
 /** Horário de funcionamento, começando no domingo (0) até sábado (6). */
 export const openingHours: DayHours[] = [
-  { day: "Domingo", short: "Dom", open: "16:00", close: "23:30" },
-  { day: "Segunda-feira", short: "Seg", open: "16:00", close: "23:00" },
-  { day: "Terça-feira", short: "Ter", open: "16:00", close: "23:30" },
-  { day: "Quarta-feira", short: "Qua", open: "16:00", close: "23:30" },
-  { day: "Quinta-feira", short: "Qui", open: "16:00", close: "23:30" },
-  { day: "Sexta-feira", short: "Sex", open: "16:00", close: "23:30" },
-  { day: "Sábado", short: "Sáb", open: "16:00", close: "23:30" },
+  { day: "Domingo", short: "Dom", open: "17:00", close: "22:40" },
+  { day: "Segunda-feira", short: "Seg", open: "17:00", close: "22:40" },
+  { day: "Terça-feira", short: "Ter", open: "17:00", close: "22:40" },
+  { day: "Quarta-feira", short: "Qua", open: "17:00", close: "22:40" },
+  { day: "Quinta-feira", short: "Qui", open: "17:00", close: "22:40", closed: true },
+  { day: "Sexta-feira", short: "Sex", open: "17:00", close: "22:40", closed: true },
+  { day: "Sábado", short: "Sáb", open: "17:00", close: "22:40" },
 ];
 
 export const fullAddress = `${site.address.street}, ${site.address.district}, ${site.address.city} – ${site.address.state}, CEP ${site.address.zip}`;
@@ -85,7 +92,7 @@ function toMinutes(time: string): number {
 /** Diz se o restaurante está aberto em um dia da semana (0 = domingo) e minuto do dia. */
 export function isOpenAt(weekday: number, minutesOfDay: number): boolean {
   const hours = openingHours[weekday];
-  if (!hours) return false;
+  if (!hours || hours.closed) return false;
   return minutesOfDay >= toMinutes(hours.open) && minutesOfDay < toMinutes(hours.close);
 }
 

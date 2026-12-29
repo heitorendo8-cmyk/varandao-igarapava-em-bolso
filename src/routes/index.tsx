@@ -40,12 +40,20 @@ const structuredData = {
     postalCode: site.address.zip,
     addressCountry: "BR",
   },
-  openingHoursSpecification: openingHours.map((hours, index) => ({
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][index],
-    opens: hours.open,
-    closes: hours.close,
-  })),
+  openingHoursSpecification: openingHours.flatMap((hours, index) =>
+    hours.closed
+      ? []
+      : [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][
+              index
+            ],
+            opens: hours.open,
+            closes: hours.close,
+          },
+        ],
+  ),
 };
 
 export const Route = createFileRoute("/")({
@@ -187,7 +195,7 @@ function Hero() {
 const highlights = [
   { Icon: Flame, title: `Desde ${site.since}`, text: "Mais de uma década de tradição em Igarapava." },
   { Icon: Users, title: "Para reunir a turma", text: "Um lugar para encontrar os amigos e a família." },
-  { Icon: Clock, title: "Aberto todos os dias", text: "De segunda a domingo, a partir das 16h." },
+  { Icon: Clock, title: "Aberto de sábado a quarta", text: "Das 17h às 22h40. Quinta e sexta, fechado." },
 ];
 
 function About() {
@@ -236,7 +244,7 @@ function MenuPreview() {
           <SectionHeading
             eyebrow="Nosso cardápio"
             title="Escolha a sua fome"
-            description="Hambúrgueres, churrascos, porções, bebidas e combos. Escolha a categoria e peça direto pelo WhatsApp."
+            description="Espetinhos, porções, batatas, lanches, cervejas e bebidas. Escolha a categoria e peça direto pelo WhatsApp."
           />
           <Button asChild variant="outlineGold" size="lg">
             <Link to="/cardapio">
@@ -245,14 +253,14 @@ function MenuPreview() {
           </Button>
         </div>
 
-        <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+        <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
           {menu.map((category, index) => (
-            <li key={category.id} className={index === 0 ? "col-span-2 md:col-span-1" : ""}>
+            <li key={category.id}>
               <Reveal delay={index * 70} className="h-full">
                 <Link
                   to="/cardapio"
                   hash={category.id}
-                  className="group relative block aspect-3/4 overflow-hidden rounded-lg border shadow-card focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring max-md:first:aspect-video"
+                  className="group relative block aspect-3/4 overflow-hidden rounded-lg border shadow-card focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
                 >
                   <img
                     src={category.cover}
@@ -264,7 +272,7 @@ function MenuPreview() {
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-background via-background/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-4">
-                    <p className="font-display text-2xl uppercase tracking-wide">{category.title}</p>
+                    <p className="font-display text-xl uppercase tracking-wide sm:text-2xl lg:text-xl">{category.title}</p>
                     <p className="mt-1 flex items-center gap-1 text-sm font-semibold text-accent">
                       Ver opções{" "}
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -361,7 +369,7 @@ function HoursAndLocation() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <Reveal>
           <div id="horarios" className="scroll-mt-24">
-            <SectionHeading eyebrow="Horário de funcionamento" title="Aberto todos os dias" />
+            <SectionHeading eyebrow="Horário de funcionamento" title="De sábado a quarta" />
             <OpenStatus className="mt-5" />
             <div className="mt-5 rounded-lg border bg-card p-5 sm:p-6">
               <OpeningHoursList />

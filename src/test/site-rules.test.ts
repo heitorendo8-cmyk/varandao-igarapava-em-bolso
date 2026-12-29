@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { formatHour, isOpenAt, whatsappLink } from "@/config/site";
-import { formatPrice } from "@/config/menu";
+import { formatPrice, hasDemoItems, menu, startingPrice } from "@/config/menu";
 
 describe("pedido pelo WhatsApp", () => {
   it("abre a conversa no número do restaurante com o nome do produto na mensagem", () => {
@@ -12,18 +12,18 @@ describe("pedido pelo WhatsApp", () => {
 });
 
 describe("horário de funcionamento", () => {
-  it("abre às 16h todos os dias", () => {
-    for (let day = 0; day < 7; day++) {
-      expect(isOpenAt(day, 15 * 60 + 59)).toBe(false);
-      expect(isOpenAt(day, 16 * 60)).toBe(true);
+  it("abre das 17h às 22h40 de sábado a quarta", () => {
+    for (const day of [6, 0, 1, 2, 3]) {
+      expect(isOpenAt(day, 16 * 60 + 59)).toBe(false);
+      expect(isOpenAt(day, 17 * 60)).toBe(true);
+      expect(isOpenAt(day, 22 * 60 + 39)).toBe(true);
+      expect(isOpenAt(day, 22 * 60 + 40)).toBe(false);
     }
   });
 
-  it("fecha às 23h na segunda e às 23h30 nos outros dias", () => {
-    expect(isOpenAt(1, 23 * 60 + 10)).toBe(false);
-    for (const day of [0, 2, 3, 4, 5, 6]) {
-      expect(isOpenAt(day, 23 * 60 + 10)).toBe(true);
-      expect(isOpenAt(day, 23 * 60 + 30)).toBe(false);
+  it("fica fechado na quinta e na sexta", () => {
+    for (const day of [4, 5]) {
+      expect(isOpenAt(day, 19 * 60)).toBe(false);
     }
   });
 
@@ -36,5 +36,40 @@ describe("horário de funcionamento", () => {
 describe("preço do cardápio", () => {
   it("não mostra valor inventado quando o preço não foi cadastrado", () => {
     expect(formatPrice(null)).toBe("Consulte o preço");
+  });
+});
+
+describe("cardápio oficial", () => {
+  const find = (name: string) =>
+    menu.flatMap((category) => category.items).find((item) => item.name === name);
+
+  it("não tem mais itens demonstrativos e todo item tem preço", () => {
+    expect(hasDemoItems).toBe(false);
+    for (const item of menu.flatMap((category) => category.items)) {
+      expect(item.price).not.toBeNull();
+    }
+  });
+
+  it("traz as categorias e os preços do cardápio do restaurante", () => {
+    expect(menu.map((category) => category.title)).toEqual([
+      "Espetinhos & Picanha",
+      "Porções",
+      "Batatas",
+      "Lanches",
+      "Cervejas",
+      "Bebidas",
+    ]);
+    expect(find("X-BACON")?.price).toBe(28.5);
+    expect(find("CARNE")?.price).toBe(14.5);
+    expect(find("COCA LATA")?.price).toBe(6.5);
+  });
+
+  it("mostra a meia e a inteira com o preço de cada uma", () => {
+    const tilapia = find("FILÉ DE TILÁPIA");
+    expect(tilapia?.options).toEqual([
+      { name: "Meia", price: 56 },
+      { name: "Inteira", price: 73 },
+    ]);
+    expect(tilapia ? startingPrice(tilapia) : null).toBe(56);
   });
 });

@@ -33,7 +33,9 @@ export function OpenStatus({ className, short = false }: { className?: string; s
       <span className={cn("size-2 rounded-full", now.open ? "bg-whatsapp" : "bg-muted-foreground")} />
       {now.open
         ? `Aberto agora${today && !short ? ` · até ${formatHour(today.close)}` : ""}`
-        : `Fechado agora${today && !short ? ` · abre às ${formatHour(today.open)}` : ""}`}
+        : today?.closed
+          ? "Fechado hoje"
+          : `Fechado agora${today && !short ? ` · abre às ${formatHour(today.open)}` : ""}`}
     </span>
   );
 }
@@ -62,7 +64,7 @@ export function OpeningHoursList({ compact = false }: { compact?: boolean }) {
               {isToday ? <span className="ml-2 text-xs uppercase tracking-wider">hoje</span> : null}
             </span>
             <span className="tabular-nums">
-              {formatHour(hours.open)} às {formatHour(hours.close)}
+              {hours.closed ? "Fechado" : `${formatHour(hours.open)} às ${formatHour(hours.close)}`}
             </span>
           </li>
         );
