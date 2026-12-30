@@ -19,6 +19,7 @@ import fantaLaranja from "@/assets/menu/fanta-laranja.webp.asset.json";
 import fileDeTilapia from "@/assets/menu/file-de-tilapia.webp.asset.json";
 import salaminho from "@/assets/menu/salaminho.webp.asset.json";
 import spriteLata from "@/assets/menu/sprite-lata.webp.asset.json";
+import xBacon from "@/assets/menu/x-bacon.webp.asset.json";
 import xBurguer from "@/assets/menu/x-burguer.webp.asset.json";
 import xSalada from "@/assets/menu/x-salada.webp.asset.json";
 
@@ -211,6 +212,8 @@ export const menu: MenuCategory[] = [
         name: "X-BACON",
         description: "Pão, Hamburguer, Queijo e Bacon.",
         price: 28.5,
+        // Foto ilustrativa de domínio público (Wikimedia Commons, CC0): a do cardápio oficial está quebrada.
+        image: xBacon.url,
         popular: true,
       },
       {
